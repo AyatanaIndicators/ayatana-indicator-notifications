@@ -870,6 +870,10 @@ static void indicator_notifications_service_class_init(IndicatorNotificationsSer
 {
     GObjectClass *object_class = G_OBJECT_CLASS(klass);
     object_class->dispose = onDispose;
+
+    // Compile the URL patterns used by createMarkup()
+    urlregex_init();
+
     m_nSignal = g_signal_new(INDICATOR_NOTIFICATIONS_SERVICE_SIGNAL_NAME_LOST, G_TYPE_FROM_CLASS(klass), G_SIGNAL_RUN_LAST, G_STRUCT_OFFSET (IndicatorNotificationsServiceClass, name_lost), NULL, NULL, g_cclosure_marshal_VOID__VOID, G_TYPE_NONE, 0);
 }
 
